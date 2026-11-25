@@ -179,7 +179,7 @@
             <div class="section-head">
               <span class="section-eyebrow">BEHANDLUNGEN &amp; PREISE</span>
               <h2 class="section-title">Service-Menü</h2>
-              <p class="section-desc">Alle Preise in CHF inkl. MwSt. Wählen Sie Ihre Wunschbehandlung für die direkte Online-Buchung.</p>
+              <p class="section-desc">Preise in CHF inkl. MWST. Wählen Sie Ihre Wunschbehandlung — auch ohne Voranmeldung willkommen.</p>
             </div>
             <div class="filter-tabs" id="menu-filters"></div>
             <div class="menu-grid" id="menu-grid"></div>
@@ -279,8 +279,9 @@
                 <div class="contact-item">
                   <div class="contact-icon">📞</div>
                   <div>
-                    <strong>Telefon</strong>
+                    <strong>Telefon &amp; Mobile</strong>
                     <div id="el-phone" style="color:var(--text-muted);font-size:0.92rem;"></div>
+                    <div id="el-phone-mobile" style="color:var(--text-muted);font-size:0.92rem;"></div>
                     <button type="button" class="btn btn-outline btn-sm js-open-call" style="margin-top:8px;">Anruf-Optionen öffnen</button>
                   </div>
                 </div>
@@ -346,7 +347,7 @@
       <footer class="site-footer">
         <div class="container footer-inner">
           <div>
-            <strong id="el-footer-brand"></strong> &middot; Rapperswil SG, Schweiz
+            <strong id="el-footer-brand"></strong> &middot; Rapperswilerstrasse 5, 8630 Rüti
           </div>
           <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;">
             <a id="el-footer-ig" href="#" target="_blank" rel="noopener noreferrer">Instagram</a>
@@ -377,10 +378,12 @@
               <span class="status-dot" id="call-status-dot"></span>
               <strong id="call-status-label" style="font-size:0.9rem;"></strong>
             </div>
-            <div id="call-phone-display" style="font-family:var(--font-display);font-size:1.65rem;margin-bottom:14px;"></div>
+            <div id="call-phone-display" style="font-family:var(--font-display);font-size:1.5rem;margin-bottom:6px;"></div>
+            <div id="call-mobile-display" style="font-size:1.05rem;font-weight:700;color:var(--accent);margin-bottom:14px;"></div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <a id="call-tel-link" href="#" class="btn btn-primary" style="flex:1;">📞 Jetzt anrufen</a>
-              <button type="button" id="call-copy-btn" class="btn btn-outline" style="flex:1;">📋 Nummer kopieren</button>
+              <a id="call-tel-link" href="#" class="btn btn-primary" style="flex:1;">📞 Festnetz anrufen</a>
+              <a id="call-mobile-link" href="#" class="btn btn-outline" style="flex:1;">📱 Mobile anrufen</a>
+              <button type="button" id="call-copy-btn" class="btn btn-outline" style="width:100%;">📋 Nummer kopieren</button>
             </div>
           </div>
 
@@ -462,11 +465,15 @@
     $('#el-about-text').textContent = site.aboutText;
 
     $('#el-status-dot').className = `status-dot ${openNow ? '' : 'closed'}`;
-    $('#el-status-text').textContent = openNow ? 'Jetzt geöffnet — Walk-ins willkommen' : 'Aktuell geschlossen — Online buchbar';
-    $('#el-status-phone').textContent = site.phoneDisplay;
+    $('#el-status-text').textContent = openNow ? 'Jetzt geöffnet — Auch ohne Voranmeldung' : 'Aktuell geschlossen — Online buchbar';
+    $('#el-status-phone').textContent = site.phoneMobileDisplay
+      ? `${site.phoneDisplay} · ${site.phoneMobileDisplay}`
+      : site.phoneDisplay;
 
     $('#el-address').textContent = site.address;
-    $('#el-phone').textContent = site.phoneDisplay;
+    $('#el-phone').textContent = `Festnetz: ${site.phoneDisplay}`;
+    const mobEl = $('#el-phone-mobile');
+    if (mobEl) mobEl.textContent = site.phoneMobileDisplay ? `Mobile: ${site.phoneMobileDisplay}` : '';
     $('#el-email').textContent = site.email;
     $('#el-footer-brand').textContent = site.brandName;
 
@@ -481,10 +488,22 @@
 
     $('#call-status-dot').className = `status-dot ${openNow ? '' : 'closed'}`;
     $('#call-status-label').textContent = openNow
-      ? 'Unser Studio ist jetzt geöffnet'
+      ? 'Unser Studio ist jetzt geöffnet — Auch ohne Voranmeldung'
       : 'Aktuell geschlossen — Fordern Sie einen Rückruf an';
     $('#call-phone-display').textContent = site.phoneDisplay;
     $('#call-tel-link').href = `tel:${site.phoneRaw}`;
+    const mobDisp = $('#call-mobile-display');
+    const mobLink = $('#call-mobile-link');
+    if (mobDisp && mobLink) {
+      if (site.phoneMobileDisplay) {
+        mobDisp.textContent = `Mobile: ${site.phoneMobileDisplay}`;
+        mobLink.href = `tel:${site.phoneMobileRaw || site.phoneMobileDisplay}`;
+        mobLink.style.display = 'inline-flex';
+      } else {
+        mobDisp.textContent = '';
+        mobLink.style.display = 'none';
+      }
+    }
   }
 
   function renderGallery() {
@@ -549,7 +568,7 @@
           <div>
             <div class="menu-card-top">
               <h3 class="menu-card-title">${esc(srv.name)}</h3>
-              <span class="menu-card-price">${global.NailStore.formatMoney(srv.price)}</span>
+              <span class="menu-card-price">${global.NailStore.formatMoney(srv.price, srv.pricePrefix)}</span>
             </div>
             <div class="menu-card-meta">${esc(srv.category)} &middot; ${esc(srv.duration)}</div>
             <p class="menu-card-desc">${esc(srv.description)}</p>
@@ -571,7 +590,7 @@
     const srvSelect = $('#bk-service');
     const prevVal = srvSelect.value;
     srvSelect.innerHTML = appData.menu
-      .map((s) => `<option value="${esc(s.id)}">${esc(s.name)} — ${global.NailStore.formatMoney(s.price)} (${esc(s.duration)})</option>`)
+      .map((s) => `<option value="${esc(s.id)}">${esc(s.name)} — ${global.NailStore.formatMoney(s.price, s.pricePrefix)} (${esc(s.duration)})</option>`)
       .join('');
     if (prevVal && appData.menu.some((s) => s.id === prevVal)) srvSelect.value = prevVal;
 
@@ -612,7 +631,7 @@
     $('#sum-time').textContent = selectedSlot ? `${selectedSlot} Uhr` : 'Bitte wählen';
     $('#sum-service').textContent = srv ? srv.name : '—';
     $('#sum-tech').textContent = $('#bk-tech').value || 'Nächste freie Stylistin';
-    $('#sum-price').textContent = srv ? global.NailStore.formatMoney(srv.price) : 'CHF 0';
+    $('#sum-price').textContent = srv ? global.NailStore.formatMoney(srv.price, srv.pricePrefix) : 'CHF 0.00';
   }
 
   function openLightbox(idx) {

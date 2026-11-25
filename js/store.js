@@ -8,8 +8,8 @@
   const DB_NAME = 'TheBeautyNailsRapperswilDB';
   const DB_VERSION = 1;
   const STORE_NAME = 'app_state';
-  const STATE_KEY = 'tbn_data_de_v1';
-  const LS_BACKUP_KEY = 'tbn_backup_de_v1';
+  const STATE_KEY = 'tbn_data_de_v2';
+  const LS_BACKUP_KEY = 'tbn_backup_de_v2';
   const LS_SYNC_KEY = 'tbn_sync_ping_de';
   const AUTH_KEY = 'tbn_auth_de_v1';
 
@@ -288,10 +288,10 @@
       });
     },
 
-    formatMoney(amount) {
+    formatMoney(amount, prefix = '') {
       const n = Number(amount);
-      if (Number.isNaN(n)) return 'CHF 0';
-      return Number.isInteger(n) ? `CHF ${n}.–` : `CHF ${n.toFixed(2)}`;
+      if (Number.isNaN(n)) return 'CHF 0.00';
+      return `${prefix || ''}CHF ${n.toFixed(2)}`;
     }
   };
 
