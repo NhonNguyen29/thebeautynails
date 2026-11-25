@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Beauty Nails — Verwaltungsportal (Admin &amp; Mitarbeiter)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Prata&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+  <div id="offline-banner" class="offline-banner">Sie sind offline. Änderungen werden lokal gespeichert.</div>
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- ANMELDUNG -->
+  <section id="login-view" class="login-screen">
+    <div class="login-card">
+      <div class="login-brand">
+        <span class="pill">Studio-Verwaltung</span>
+        <h1>The Beauty Nails</h1>
+        <p>Melden Sie sich mit Ihrem <strong>Admin-</strong> oder <strong>Mitarbeiter-Konto</strong> an.</p>
+      </div>
+
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="login-user">Benutzername</label>
+          <input type="text" id="login-user" placeholder="Benutzername eingeben" autocomplete="username" required />
+        </div>
+        <div class="field">
+          <label for="login-pass">Passwort</label>
+          <input type="password" id="login-pass" placeholder="Passwort eingeben" autocomplete="current-password" required />
+        </div>
+        <div id="login-error" class="alert error"></div>
+        <button type="submit" class="btn btn-primary full-w">Anmelden</button>
+      </form>
+
+      <div style="text-align:center;margin-top:20px;">
+        <a href="index.html" class="back-link">← Zurück zur Website</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <div id="portal-view" class="portal-layout" style="display:none;">
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <h2 id="sb-brand">The Beauty Nails</h2>
+        <span id="role-badge" class="role-badge">ADMIN</span>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <button type="button" class="nav-item active" data-tab="tab-overview">📊 Termine &amp; Postfach</button>
+        <button type="button" class="nav-item" data-tab="tab-site">📝 Studio-Texte &amp; Banner</button>
+        <button type="button" class="nav-item" data-tab="tab-menu">💅 Menü &amp; Preise (CHF)</button>
+        <button type="button" class="nav-item" data-tab="tab-gallery">🖼️ Galerie-Fotos</button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="signed-in-as">
+          <small>Angemeldet als</small>
+          <strong id="sb-user-name"></strong>
+        </div>
+        <a href="index.html" class="btn btn-outline full-w" style="margin-bottom:8px;">🌐 Website ansehen</a>
+        <button type="button" id="logout-btn" class="btn btn-danger-outline full-w">Abmelden</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h1 id="page-title">Termine &amp; Postfach</h1>
+          <p class="muted">Alle Änderungen werden sofort live auf der Website aktualisiert.</p>
+        </div>
+        <div class="topbar-actions">
+          <a href="index.html" target="_blank" class="btn btn-outline">Website öffnen ↗</a>
+          <button type="button" id="reset-data-btn" class="btn btn-danger-outline admin-only">↺ Zurücksetzen</button>
+        </div>
+      </header>
+
+      <div id="staff-notice" class="staff-banner" style="display:none;">
+        <strong>👩‍🎨 Mitarbeiter-Modus (Eingeschränkte Rechte):</strong>
+        Sie können <strong>Bilder hochladen/ändern</strong> und <strong>Preise (CHF) aktualisieren</strong>. Texte, neue Einträge, Löschen sowie Termine sind dem Admin vorbehalten (<code>403 Gesperrt</code>).
+      </div>
+
+      <section id="tab-overview" class="tab-panel active"></section>
+      <section id="tab-site" class="tab-panel"></section>
+      <section id="tab-menu" class="tab-panel"></section>
+      <section id="tab-gallery" class="tab-panel"></section>
+    </main>
+  </div>
+
+  <script src="js/default-data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
