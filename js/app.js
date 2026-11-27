@@ -180,6 +180,9 @@
               <span class="section-eyebrow">BEHANDLUNGEN &amp; PREISE</span>
               <h2 class="section-title">Service-Menü</h2>
               <p class="section-desc">Preise in CHF inkl. MWST. Wählen Sie Ihre Wunschbehandlung — auch ohne Voranmeldung willkommen.</p>
+              <div style="margin-top:16px;">
+                <a href="assets/Preise-in-CHF-inkl.-MWST.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">📄 Offizielle Preisliste (PDF ansehen)</a>
+              </div>
             </div>
             <div class="filter-tabs" id="menu-filters"></div>
             <div class="menu-grid" id="menu-grid"></div>

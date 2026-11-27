@@ -1,5 +1,5 @@
 /* ==========================================================================
-   THE BEAUTY NAILS — OFFIZIELLE PREISLISTE & INFOS (CHF INKL. MWST)
+   THE BEAUTY NAILS — OFFIZIELLE PREISLISTE & ECHTE STUDIO-FOTOS (CHF INKL. MWST)
    Nails • Wimpern • Augenbrauen | Rapperswilerstrasse 5, 8630 Rüti
    ========================================================================== */
 
@@ -21,16 +21,17 @@
       </svg>`
     );
 
+  // Echte Kunden- & Studiofotos aus dem eigenen Portfolio
   const IMG = {
-    nails1: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=80',
-    nails2: 'https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=800&q=80',
-    nails3: 'https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=800&q=80',
-    nails4: 'https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&fit=crop&w=800&q=80',
-    nails5: 'https://images.unsplash.com/photo-1583255448430-17c5eda08e5c?auto=format&fit=crop&w=800&q=80',
-    nails6: 'https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=800&q=80',
-    spa: 'https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=900&q=80',
-    pedi1: 'https://images.unsplash.com/photo-1519415510236-718bdfcd89c8?auto=format&fit=crop&w=800&q=80',
-    pedi2: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80',
+    nailsBlossom: 'assets/images/nails-3d-blossom.jpg',
+    nailsBordeaux: 'assets/images/nails-bordeaux-french.jpg',
+    nailsMilkyPink: 'assets/images/nails-milky-pink.jpg',
+    nailsStilettoArt: 'assets/images/nails-stiletto-art.jpg',
+    pediFrench1: 'assets/images/pedi-french-1.jpg',
+    pediFrench2: 'assets/images/pedi-french-2.jpg',
+    pediMilkyFrench: 'assets/images/pedi-milky-french.jpg',
+    pediMilkyWhite: 'assets/images/pedi-milky-white.jpg',
+    pediWhiteGloss: 'assets/images/pedi-white-gloss.jpg',
     lashes: 'https://images.unsplash.com/photo-1583001931096-959e9a1a6223?auto=format&fit=crop&w=800&q=80',
     brows: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80'
   };
@@ -47,7 +48,7 @@
   };
 
   const DEFAULT_DATA = {
-    version: 2,
+    version: 3,
     updatedAt: new Date().toISOString(),
     site: {
       brandName: 'The Beauty Nails',
@@ -57,11 +58,11 @@
       heroTitle: 'Nails, Wimpern & Augenbrauen in Perfektion',
       heroSubtitle:
         'Willkommen bei The Beauty Nails an der Rapperswilerstrasse 5 in 8630 Rüti. Erstklassige Nagelmodellage, Shellac, Hand- & Fusspflege, Wimpernverlängerung sowie Microblading — auch ohne Voranmeldung.',
-      heroImage: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1200&q=85',
+      heroImage: IMG.nailsBlossom,
       aboutTitle: 'Schönheit, Qualität & Preiswert in Rüti',
       aboutText:
         'Bei The Beauty Nails stehen Ihre Zufriedenheit, höchste Hygiene und faire Preise (CHF inkl. MWST) an erster Stelle. Ob Neu Set, Auffüllen, entspannende Pediküre, Volumen-Wimpern oder präzises Microblading – wir freuen uns über Ihren Besuch, gerne mit Termin oder auch spontan ohne Voranmeldung!',
-      aboutImage: IMG.spa,
+      aboutImage: IMG.nailsBordeaux,
       phoneDisplay: '044 506 99 90',
       phoneRaw: '+41445069990',
       phoneMobileDisplay: '076 246 88 89',
@@ -76,7 +77,8 @@
         { day: 'Sonntag', time: 'Geschlossen' }
       ],
       instagramHandle: '@thebeautynails_rapperswil',
-      instagramUrl: 'https://www.instagram.com/thebeautynails_rapperswil/'
+      instagramUrl: 'https://www.instagram.com/thebeautynails_rapperswil/',
+      priceListPdf: 'assets/Preise-in-CHF-inkl.-MWST.pdf'
     },
     menuCategories: [
       'Neu Set & Auffüllen',
@@ -87,38 +89,38 @@
       'Augenbrauen & PMU'
     ],
     menu: [
-      /* --- NEU SET --- */
-      { id: 'srv-1', name: 'Neu Set — Natur', category: 'Neu Set & Auffüllen', price: 65, duration: '60 Min.', description: 'Natürliche Neumodellage für gepflegte, stabile Nägel.', image: IMG.nails1, featured: true },
-      { id: 'srv-2', name: 'Neu Set — Natur mit Make-Up', category: 'Neu Set & Auffüllen', price: 75, duration: '65 Min.', description: 'Neumodellage mit kaschierendem Make-Up-Gel für ein ebenmässiges Nagelbett.', image: IMG.nails4, featured: true },
-      { id: 'srv-3', name: 'Neu Set — French, Farbe oder Glitzer', category: 'Neu Set & Auffüllen', price: 80, duration: '75 Min.', description: 'Neumodellage inklusive French, Wunschfarbe oder feinem Glitzer-Finish.', image: IMG.nails3, featured: true },
+      /* --- NEU SET (PDF Seite 1) --- */
+      { id: 'srv-1', name: 'Neu Set — Natur', category: 'Neu Set & Auffüllen', price: 65, duration: '60 Min.', description: 'Natürliche Neumodellage für gepflegte, stabile Nägel.', image: IMG.nailsMilkyPink, featured: true },
+      { id: 'srv-2', name: 'Neu Set — Natur mit Make-Up', category: 'Neu Set & Auffüllen', price: 75, duration: '65 Min.', description: 'Neumodellage mit kaschierendem Make-Up-Gel für ein ebenmässiges Nagelbett.', image: IMG.nailsBlossom, featured: true },
+      { id: 'srv-3', name: 'Neu Set — French, Farbe oder Glitzer', category: 'Neu Set & Auffüllen', price: 80, duration: '75 Min.', description: 'Neumodellage inklusive French, Wunschfarbe oder feinem Glitzer-Finish.', image: IMG.nailsBordeaux, featured: true },
 
-      /* --- AUFFÜLLEN --- */
-      { id: 'srv-4', name: 'Auffüllen — Natur', category: 'Neu Set & Auffüllen', price: 60, duration: '50 Min.', description: 'Professionelles Auffüllen Ihrer bestehenden Natur-Modellage.', image: IMG.nails1, featured: false },
-      { id: 'srv-5', name: 'Auffüllen — Natur mit Make-Up', category: 'Neu Set & Auffüllen', price: 65, duration: '55 Min.', description: 'Auffüllen mit natürlichem Make-Up-Gel Ton.', image: IMG.nails4, featured: false },
-      { id: 'srv-6', name: 'Auffüllen — Farbe oder Glitzer', category: 'Neu Set & Auffüllen', price: 75, duration: '60 Min.', description: 'Auffüllen inklusive Vollfarbe oder Glitzer nach Wahl.', image: IMG.nails6, featured: true },
-      { id: 'srv-7', name: 'Auffüllen — French oder Ombré', category: 'Neu Set & Auffüllen', price: 80, duration: '65 Min.', description: 'Auffüllen mit klassischem French oder sanftem Ombré / Babyboomer.', image: IMG.nails2, featured: true },
+      /* --- AUFFÜLLEN (PDF Seite 1) --- */
+      { id: 'srv-4', name: 'Auffüllen — Natur', category: 'Neu Set & Auffüllen', price: 60, duration: '50 Min.', description: 'Professionelles Auffüllen Ihrer bestehenden Natur-Modellage.', image: IMG.nailsMilkyPink, featured: false },
+      { id: 'srv-5', name: 'Auffüllen — Natur mit Make-Up', category: 'Neu Set & Auffüllen', price: 65, duration: '55 Min.', description: 'Auffüllen mit natürlichem Make-Up-Gel Ton.', image: IMG.nailsBlossom, featured: false },
+      { id: 'srv-6', name: 'Auffüllen — Farbe oder Glitzer', category: 'Neu Set & Auffüllen', price: 75, duration: '60 Min.', description: 'Auffüllen inklusive Vollfarbe oder Glitzer nach Wahl.', image: IMG.nailsBordeaux, featured: true },
+      { id: 'srv-7', name: 'Auffüllen — French oder Ombré', category: 'Neu Set & Auffüllen', price: 80, duration: '65 Min.', description: 'Auffüllen mit klassischem French oder sanftem Ombré / Babyboomer.', image: IMG.nailsStilettoArt, featured: true },
 
-      /* --- ABLÖSEN & HANDPFLEGE --- */
-      { id: 'srv-8', name: 'Ablösen — Gel oder Acryl', category: 'Ablösen & Handpflege', price: 30, duration: '30 Min.', description: 'Schonendes Entfernen von Gel- oder Acryl-Modellagen.', image: IMG.spa, featured: false },
-      { id: 'srv-9', name: 'Ablösen — Shellac', category: 'Ablösen & Handpflege', price: 20, duration: '20 Min.', description: 'Sanftes Ablösen von Shellac inklusive Nagelpflege.', image: IMG.spa, featured: false },
-      { id: 'srv-10', name: 'Reparatur (pro Nagel)', category: 'Ablösen & Handpflege', price: 5, pricePrefix: 'ab ', duration: '15 Min.', description: 'Schnelle und unauffällige Reparatur eines abgebrochenen Nagels.', image: IMG.nails5, featured: false },
-      { id: 'srv-11', name: 'Maniküre inkl. Massage (Damen & Herren)', category: 'Ablösen & Handpflege', price: 30, duration: '30 Min.', description: 'Handpflege für Damen & Herren mit Formen, Nagelhautpflege und entspannender Massage.', image: IMG.spa, featured: true },
-      { id: 'srv-12', name: 'Maniküre mit Nagellack (Damen & Herren)', category: 'Ablösen & Handpflege', price: 50, duration: '45 Min.', description: 'Komplette Handpflege inklusive Nagellack nach Wahl.', image: IMG.nails6, featured: false },
-      { id: 'srv-13', name: 'Fingernägel kauen (Nagelbeisser) Behandlung', category: 'Ablösen & Handpflege', price: 60, pricePrefix: 'ab ', duration: '60 Min.', description: 'Spezielle Aufbau- und Schutzbehandlung für abgekaute Nägel.', image: IMG.nails1, featured: false },
+      /* --- ABLÖSEN, HANDPFLEGE & NAGELBEISSER (PDF Seite 1) --- */
+      { id: 'srv-8', name: 'Ablösen — Gel oder Acryl', category: 'Ablösen & Handpflege', price: 30, duration: '30 Min.', description: 'Schonendes Entfernen von Gel- oder Acryl-Modellagen.', image: IMG.nailsMilkyPink, featured: false },
+      { id: 'srv-9', name: 'Ablösen — Shellac', category: 'Ablösen & Handpflege', price: 20, duration: '20 Min.', description: 'Sanftes Ablösen von Shellac inklusive Nagelpflege.', image: IMG.nailsMilkyPink, featured: false },
+      { id: 'srv-10', name: 'Reparatur (pro Nagel)', category: 'Ablösen & Handpflege', price: 5, pricePrefix: 'ab ', duration: '15 Min.', description: 'Schnelle und unauffällige Reparatur eines abgebrochenen Nagels.', image: IMG.nailsStilettoArt, featured: false },
+      { id: 'srv-11', name: 'Maniküre inkl. Massage (Damen & Herren)', category: 'Ablösen & Handpflege', price: 30, duration: '30 Min.', description: 'Handpflege für Damen & Herren mit Formen, Nagelhautpflege und entspannender Massage.', image: IMG.nailsMilkyPink, featured: true },
+      { id: 'srv-12', name: 'Maniküre mit Nagellack (Damen & Herren)', category: 'Ablösen & Handpflege', price: 50, duration: '45 Min.', description: 'Komplette Handpflege inklusive Nagellack nach Wahl.', image: IMG.nailsBordeaux, featured: false },
+      { id: 'srv-13', name: 'Fingernägel kauen (Nagelbeisser) Behandlung', category: 'Ablösen & Handpflege', price: 60, pricePrefix: 'ab ', duration: '60 Min.', description: 'Spezielle Aufbau- und Schutzbehandlung für abgekaute Nägel.', image: IMG.nailsMilkyPink, featured: false },
 
-      /* --- SHELLAC & DESIGN --- */
-      { id: 'srv-14', name: 'Shellac mit Farbe', category: 'Shellac & Design', price: 50, duration: '40 Min.', description: 'Langanhaltender Shellac in Ihrer Wunschfarbe mit intensivem Glanz.', image: IMG.nails6, featured: true },
-      { id: 'srv-15', name: 'Shellac mit French', category: 'Shellac & Design', price: 60, duration: '45 Min.', description: 'Gepflegter Shellac-Look mit präzisen French-Spitzen.', image: IMG.nails2, featured: false },
-      { id: 'srv-16', name: 'Handdesign (pro Nagel)', category: 'Shellac & Design', price: 5, pricePrefix: 'ab ', duration: '10 Min.', description: 'Individuelles, handgemaltes Nageldesign pro Nagel.', image: IMG.nails2, featured: false },
-      { id: 'srv-17', name: 'Strassstein (pro Stein)', category: 'Shellac & Design', price: 5, pricePrefix: 'ab ', duration: '5 Min.', description: 'Funkelnde Strassstein-Akzente für besondere Anlässe.', image: IMG.nails3, featured: false },
+      /* --- SHELLAC & DESIGN (PDF Seite 1) --- */
+      { id: 'srv-14', name: 'Shellac mit Farbe', category: 'Shellac & Design', price: 50, duration: '40 Min.', description: 'Langanhaltender Shellac in Ihrer Wunschfarbe mit intensivem Glanz.', image: IMG.nailsBordeaux, featured: true },
+      { id: 'srv-15', name: 'Shellac mit French', category: 'Shellac & Design', price: 60, duration: '45 Min.', description: 'Gepflegter Shellac-Look mit präzisen French-Spitzen.', image: IMG.nailsStilettoArt, featured: false },
+      { id: 'srv-16', name: 'Handdesign (pro Nagel)', category: 'Shellac & Design', price: 5, pricePrefix: 'ab ', duration: '10 Min.', description: 'Individuelles, handgemaltes Nageldesign oder 3D-Blüten pro Nagel.', image: IMG.nailsBlossom, featured: false },
+      { id: 'srv-17', name: 'Strassstein (pro Stein)', category: 'Shellac & Design', price: 1, duration: '5 Min.', description: 'Funkelnde Strassstein-Akzente pro Stein.', image: IMG.nailsStilettoArt, featured: false },
 
-      /* --- FUSSPFLEGE --- */
-      { id: 'srv-18', name: 'Pediküre inkl. Massage (Damen & Herren)', category: 'Fusspflege', price: 50, duration: '45 Min.', description: 'Wohltuende Fusspflege für Damen und Herren inklusive entspannender Fussmassage.', image: IMG.pedi2, featured: true },
-      { id: 'srv-19', name: 'Pediküre mit Nagellack', category: 'Fusspflege', price: 70, duration: '55 Min.', description: 'Komplette Pediküre mit Massage und klassischem Nagellack.', image: IMG.pedi1, featured: false },
-      { id: 'srv-20', name: 'Pediküre mit Farbgel / Shellac inkl. Massage', category: 'Fusspflege', price: 80, duration: '60 Min.', description: 'Verwöhnende Pediküre mit langanhaltendem Farbgel oder Shellac und Massage.', image: IMG.pedi1, featured: true },
-      { id: 'srv-21', name: 'Pediküre mit Shellac French inkl. Massage', category: 'Fusspflege', price: 90, duration: '65 Min.', description: 'Luxuriöse Pediküre mit präzisem Shellac French und entspannender Massage.', image: IMG.pedi2, featured: false },
+      /* --- FUSSPFLEGE DAMEN UND HERREN (PDF Seite 1) --- */
+      { id: 'srv-18', name: 'Pediküre inkl. Massage (Damen & Herren)', category: 'Fusspflege', price: 50, duration: '45 Min.', description: 'Wohltuende Fusspflege für Damen und Herren inklusive entspannender Fussmassage.', image: IMG.pediMilkyWhite, featured: true },
+      { id: 'srv-19', name: 'Pediküre mit Nagellack', category: 'Fusspflege', price: 70, duration: '55 Min.', description: 'Komplette Pediküre mit Massage und klassischem Nagellack.', image: IMG.pediWhiteGloss, featured: false },
+      { id: 'srv-20', name: 'Pediküre mit Farbgel / Shellac inkl. Massage', category: 'Fusspflege', price: 80, duration: '60 Min.', description: 'Verwöhnende Pediküre mit langanhaltendem Farbgel oder Shellac und Massage.', image: IMG.pediFrench2, featured: true },
+      { id: 'srv-21', name: 'Pediküre mit Shellac French inkl. Massage', category: 'Fusspflege', price: 90, duration: '65 Min.', description: 'Luxuriöse Pediküre mit präzisem Shellac French und entspannender Massage.', image: IMG.pediFrench1, featured: true },
 
-      /* --- WIMPERNVERLÄNGERUNG --- */
+      /* --- WIMPERNVERLÄNGERUNG (PDF Seite 2) --- */
       { id: 'srv-22', name: 'Wimpernverlängerung Neu Set — Natural Look', category: 'Wimpernverlängerung', price: 80, duration: '75 Min.', description: 'Dezente, natürlich wirkende Wimpernverlängerung für den Alltag.', image: IMG.lashes, featured: true },
       { id: 'srv-23', name: 'Wimpernverlängerung Neu Set — Natural Plus', category: 'Wimpernverlängerung', price: 90, duration: '80 Min.', description: 'Etwas dichterer, fein betonter Wimpernkranz.', image: IMG.lashes, featured: false },
       { id: 'srv-24', name: 'Wimpernverlängerung Neu Set — Charming Look', category: 'Wimpernverlängerung', price: 100, duration: '90 Min.', description: 'Ausdrucksstarker, geschwungener Augenaufschlag.', image: IMG.lashes, featured: true },
@@ -129,22 +131,23 @@
       { id: 'srv-29', name: 'Volumen Technik Auffüllen', category: 'Wimpernverlängerung', price: 100, pricePrefix: 'ab ', duration: '65 Min.', description: 'Professionelles Auffüllen Ihrer 3D/4D Volumen-Wimpern.', image: IMG.lashes, featured: false },
       { id: 'srv-30', name: 'Wimpernlifting', category: 'Wimpernverlängerung', price: 50, duration: '45 Min.', description: 'Schwungvolles Lifting der eigenen Naturwimpern für mehrere Wochen.', image: IMG.lashes, featured: false },
 
-      /* --- AUGENBRAUEN & PMU --- */
+      /* --- AUGENBRAUEN & PERMANENT MAKE UP (PDF Seite 2) --- */
       { id: 'srv-31', name: 'Microblading', category: 'Augenbrauen & PMU', price: 400, duration: '120 Min.', description: 'Feinste Härchenzeichnung für natürlich definierte, symmetrische Augenbrauen.', image: IMG.brows, featured: true },
       { id: 'srv-32', name: 'Microblading auffrischen', category: 'Augenbrauen & PMU', price: 200, pricePrefix: 'ab ', duration: '75 Min.', description: 'Farb- und Formauffrischung für bestehendes Microblading.', image: IMG.brows, featured: false },
-      { id: 'srv-33', name: 'Augenbrauenkorrekturen / Permanent Make-Up', category: 'Augenbrauen & PMU', price: 200, pricePrefix: 'ab ', duration: '90 Min.', description: 'Professionelle Korrektur und dauerhafte Betonung Ihrer Augenbrauen.', image: IMG.brows, featured: false },
+      { id: 'srv-33', name: 'Augenbrauenkorrekturen', category: 'Augenbrauen & PMU', price: 200, pricePrefix: 'ab ', duration: '90 Min.', description: 'Professionelle Korrektur und Neugestaltung Ihrer Augenbrauen.', image: IMG.brows, featured: false },
       { id: 'srv-34', name: 'Augenbrauen zupfen', category: 'Augenbrauen & PMU', price: 30, duration: '20 Min.', description: 'Präzises Formen und Zupfen passend zu Ihrer Gesichtsform.', image: IMG.brows, featured: false },
       { id: 'srv-35', name: 'Augenbrauenfarbe', category: 'Augenbrauen & PMU', price: 30, duration: '20 Min.', description: 'Typgerechtes Färben für vollere, harmonische Brauen.', image: IMG.brows, featured: false }
     ],
     gallery: [
-      { id: 'gal-1', title: 'French & Ombré Eleganz', category: 'Nails', caption: 'Feiner Farbverlauf und zeitloses French-Finish.', image: IMG.nails1 },
-      { id: 'gal-2', title: 'Micro-French & Handdesign', category: 'Design', caption: 'Präzise Handarbeit mit dezenten Glanz-Akzenten.', image: IMG.nails2 },
-      { id: 'gal-3', title: 'Neu Set Farbe & Glitzer', category: 'Nails', caption: 'Stabile Gel-Modellage mit individuellem Glitzer-Akzent.', image: IMG.nails3 },
-      { id: 'gal-4', title: 'Natur mit Make-Up Look', category: 'Nails', caption: 'Gepflegter Clean-Look in zartem Rosé-Ton.', image: IMG.nails4 },
-      { id: 'gal-5', title: 'Spa Pediküre mit Shellac', category: 'Fusspflege', caption: 'Entspannende Fusspflege inkl. Massage und Farbgel.', image: IMG.pedi1 },
-      { id: 'gal-6', title: 'Volumen Wimpern 3D / 4D', category: 'Wimpern', caption: 'Federleichter, ausdrucksstarker Augenaufschlag.', image: IMG.lashes },
-      { id: 'gal-7', title: 'Microblading & Augenbrauen', category: 'Augenbrauen', caption: 'Natürlich geformte und perfekt definierte Brauen.', image: IMG.brows },
-      { id: 'gal-8', title: 'Klassischer Shellac Glanz', category: 'Nails', caption: 'Hochglänzende Farblackierung mit langer Haltbarkeit.', image: IMG.nails6 }
+      { id: 'gal-1', title: 'Rosé Stiletto & 3D-Blüte', category: 'Nails & Design', caption: 'Zartes Make-Up-Rosé mit handmodellierter 3D-Blüte und Gold-Perlen.', image: IMG.nailsBlossom },
+      { id: 'gal-2', title: 'Bordeaux French & Zebra Art', category: 'Nails & Design', caption: 'Square-Modellage mit tiefrotem French, Zebra-Akzent und Blumenmotiv.', image: IMG.nailsBordeaux },
+      { id: 'gal-3', title: 'Stiletto French, Zebra & 3D', category: 'Nails & Design', caption: 'Extravagantes Studio-Design mit weissem French, Animal-Print und 3D-Kunst.', image: IMG.nailsStilettoArt },
+      { id: 'gal-4', title: 'Milky Pink Natur mit Make-Up', category: 'Nails & Design', caption: 'Clean-Look Stiletto-Set in glänzendem Milch-Rosé.', image: IMG.nailsMilkyPink },
+      { id: 'gal-5', title: 'Pediküre Shellac French Rosé', category: 'Fusspflege', caption: 'Perfekt geformte Fussnägel mit zartem Rosé und feiner weisser French-Linie.', image: IMG.pediFrench1 },
+      { id: 'gal-6', title: 'Klassische French Pediküre', category: 'Fusspflege', caption: 'Gepflegtes Studio-Finish mit Hochglanz-Shellac.', image: IMG.pediFrench2 },
+      { id: 'gal-7', title: 'Milky French Fusspflege', category: 'Fusspflege', caption: 'Natürliches Milch-Weiss mit präziser French-Spitze.', image: IMG.pediMilkyFrench },
+      { id: 'gal-8', title: 'Pure White Gloss Pediküre', category: 'Fusspflege', caption: 'Strahlendes Sommer-Weiss mit langanhaltendem Farbgel.', image: IMG.pediWhiteGloss },
+      { id: 'gal-9', title: 'Milky White Clean Pediküre', category: 'Fusspflege', caption: 'Zeitlos schlichter Milky-White Look für gepflegte Füsse.', image: IMG.pediMilkyWhite }
     ],
     technicians: [
       'Nächste freie Stylistin',
