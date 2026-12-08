@@ -8,8 +8,8 @@
   const DB_NAME = 'TheBeautyNailsRapperswilDB';
   const DB_VERSION = 1;
   const STORE_NAME = 'app_state';
-  const STATE_KEY = 'tbn_data_de_v3';
-  const LS_BACKUP_KEY = 'tbn_backup_de_v3';
+  const STATE_KEY = 'tbn_data_de_v4';
+  const LS_BACKUP_KEY = 'tbn_backup_de_v4';
   const LS_SYNC_KEY = 'tbn_sync_ping_de';
   const AUTH_KEY = 'tbn_auth_de_v1';
 

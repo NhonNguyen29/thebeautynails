@@ -179,10 +179,7 @@
             <div class="section-head">
               <span class="section-eyebrow">BEHANDLUNGEN &amp; PREISE</span>
               <h2 class="section-title">Service-Menü</h2>
-              <p class="section-desc">Preise in CHF inkl. MWST. Wählen Sie Ihre Wunschbehandlung — auch ohne Voranmeldung willkommen.</p>
-              <div style="margin-top:16px;">
-                <a href="assets/Preise-in-CHF-inkl.-MWST.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">📄 Offizielle Preisliste (PDF ansehen)</a>
-              </div>
+              <p class="section-desc">Preise in CHF inkl. MWST — Hand- &amp; Fusspflege, Nagelmodellage, Shellac &amp; Design. Auch ohne Voranmeldung willkommen.</p>
             </div>
             <div class="filter-tabs" id="menu-filters"></div>
             <div class="menu-grid" id="menu-grid"></div>
@@ -275,8 +272,9 @@
                 <div class="contact-item">
                   <div class="contact-icon">📍</div>
                   <div>
-                    <strong>Adresse</strong>
+                    <strong>Adresse &amp; Standort</strong>
                     <div id="el-address" style="color:var(--text-muted);font-size:0.92rem;"></div>
+                    <a id="el-maps-link" href="https://share.google/z8XyknT9qRrcsu4xT" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="margin-top:8px;">🗺️ Auf Google öffnen (The Beauty Nails)</a>
                   </div>
                 </div>
                 <div class="contact-item">
@@ -353,6 +351,7 @@
             <strong id="el-footer-brand"></strong> &middot; Rapperswilerstrasse 5, 8630 Rüti
           </div>
           <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;">
+            <a id="el-footer-maps" href="https://share.google/z8XyknT9qRrcsu4xT" target="_blank" rel="noopener noreferrer">Google Standort</a>
             <a id="el-footer-ig" href="#" target="_blank" rel="noopener noreferrer">Instagram</a>
             <a href="admin.html">Team-Login</a>
             <button type="button" class="btn btn-outline btn-sm js-open-call">📞 Anrufen</button>
@@ -474,6 +473,11 @@
       : site.phoneDisplay;
 
     $('#el-address').textContent = site.address;
+    const mapsUrl = site.googleMapsUrl || 'https://share.google/z8XyknT9qRrcsu4xT';
+    const mapsLink = $('#el-maps-link');
+    if (mapsLink) mapsLink.href = mapsUrl;
+    const footerMaps = $('#el-footer-maps');
+    if (footerMaps) footerMaps.href = mapsUrl;
     $('#el-phone').textContent = `Festnetz: ${site.phoneDisplay}`;
     const mobEl = $('#el-phone-mobile');
     if (mobEl) mobEl.textContent = site.phoneMobileDisplay ? `Mobile: ${site.phoneMobileDisplay}` : '';
