@@ -179,7 +179,7 @@
             <div class="section-head">
               <span class="section-eyebrow">BEHANDLUNGEN &amp; PREISE</span>
               <h2 class="section-title">Service-Menü</h2>
-              <p class="section-desc">Preise in CHF inkl. MWST — Hand- &amp; Fusspflege, Nagelmodellage, Shellac &amp; Design. Auch ohne Voranmeldung willkommen.</p>
+              <p class="section-desc">Preise in CHF inkl. MWST — Nails, Fusspflege, Wimpern &amp; Augenbrauen. Auch ohne Voranmeldung willkommen.</p>
             </div>
             <div class="filter-tabs" id="menu-filters"></div>
             <div class="menu-grid" id="menu-grid"></div>

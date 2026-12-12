@@ -31,7 +31,9 @@
     pediFrench2: 'assets/images/pedi-french-2.jpg',
     pediMilkyFrench: 'assets/images/pedi-milky-french.jpg',
     pediMilkyWhite: 'assets/images/pedi-milky-white.jpg',
-    pediWhiteGloss: 'assets/images/pedi-white-gloss.jpg'
+    pediWhiteGloss: 'assets/images/pedi-white-gloss.jpg',
+    lashes: 'https://images.unsplash.com/photo-1583001931096-959e9a1a6223?auto=format&fit=crop&w=800&q=80',
+    brows: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80'
   };
 
   const todayISO = () => {
@@ -82,7 +84,10 @@
       'Neu Set & Auffüllen',
       'Ablösen & Handpflege',
       'Shellac & Design',
-      'Fusspflege'
+      'Fusspflege',
+      'Wimpernverlängerung',
+      'Augenbrauen',
+      'Permanent Make Up'
     ],
     menu: [
       /* --- NEU SET --- */
@@ -114,7 +119,27 @@
       { id: 'srv-18', name: 'Pediküre inkl. Massage (Damen & Herren)', category: 'Fusspflege', price: 50, duration: '45 Min.', description: 'Wohltuende Fusspflege für Damen und Herren inklusive entspannender Fussmassage.', image: IMG.pediMilkyWhite, featured: true },
       { id: 'srv-19', name: 'Pediküre mit Nagellack', category: 'Fusspflege', price: 70, duration: '55 Min.', description: 'Komplette Pediküre mit Massage und klassischem Nagellack.', image: IMG.pediWhiteGloss, featured: false },
       { id: 'srv-20', name: 'Pediküre mit Farbgel / Shellac inkl. Massage', category: 'Fusspflege', price: 80, duration: '60 Min.', description: 'Verwöhnende Pediküre mit langanhaltendem Farbgel oder Shellac und Massage.', image: IMG.pediFrench2, featured: true },
-      { id: 'srv-21', name: 'Pediküre mit Shellac French inkl. Massage', category: 'Fusspflege', price: 90, duration: '65 Min.', description: 'Luxuriöse Pediküre mit präzisem Shellac French und entspannender Massage.', image: IMG.pediFrench1, featured: true }
+      { id: 'srv-21', name: 'Pediküre mit Shellac French inkl. Massage', category: 'Fusspflege', price: 90, duration: '65 Min.', description: 'Luxuriöse Pediküre mit präzisem Shellac French und entspannender Massage.', image: IMG.pediFrench1, featured: true },
+
+      /* --- WIMPERNVERLÄNGERUNG NEU SET & AUFFÜLLEN --- */
+      { id: 'srv-22', name: 'Wimpernverlängerung Neu Set — Natural Look', category: 'Wimpernverlängerung', price: 80, duration: '75 Min.', description: 'Dezente, natürlich wirkende Wimpernverlängerung für den Alltag.', image: IMG.lashes, featured: true },
+      { id: 'srv-23', name: 'Wimpernverlängerung Neu Set — Natural Plus', category: 'Wimpernverlängerung', price: 90, duration: '80 Min.', description: 'Etwas dichterer, fein betonter Wimpernkranz.', image: IMG.lashes, featured: false },
+      { id: 'srv-24', name: 'Wimpernverlängerung Neu Set — Charming Look', category: 'Wimpernverlängerung', price: 100, duration: '90 Min.', description: 'Ausdrucksstarker, geschwungener Augenaufschlag.', image: IMG.lashes, featured: true },
+      { id: 'srv-25', name: 'Wimpernverlängerung Neu Set — Mascara Look', category: 'Wimpernverlängerung', price: 110, duration: '95 Min.', description: 'Intensiver Mascara-Effekt ganz ohne tägliches Tuschen.', image: IMG.lashes, featured: false },
+      { id: 'srv-26', name: 'Wimpern Auffüllen — Nach 2 Wochen', category: 'Wimpernverlängerung', price: 60, duration: '45 Min.', description: 'Refill-Termin nach 2 Wochen für dauerhaft volle Wimpern.', image: IMG.lashes, featured: false },
+      { id: 'srv-27', name: 'Wimpern Auffüllen — Nach 3 – 4 Wochen', category: 'Wimpernverlängerung', price: 70, duration: '60 Min.', description: 'Umfassendes Auffüllen nach 3 bis 4 Wochen.', image: IMG.lashes, featured: false },
+      { id: 'srv-28', name: 'Volumen Technik Neu Set — Volumen 3D, 4D', category: 'Wimpernverlängerung', price: 150, duration: '105 Min.', description: 'Federleichte 3D- bis 4D-Fächer für luxuriöses Volumen.', image: IMG.lashes, featured: true },
+      { id: 'srv-29', name: 'Volumen Technik — Auffüllen', category: 'Wimpernverlängerung', price: 100, pricePrefix: 'ab ', duration: '65 Min.', description: 'Professionelles Auffüllen Ihrer 3D/4D Volumen-Wimpern.', image: IMG.lashes, featured: false },
+
+      /* --- AUGENBRAUEN --- */
+      { id: 'srv-30', name: 'Microblading', category: 'Augenbrauen', price: 400, duration: '120 Min.', description: 'Feinste Härchenzeichnung für natürlich definierte, symmetrische Augenbrauen.', image: IMG.brows, featured: true },
+      { id: 'srv-31', name: 'Microblading auffrischen', category: 'Augenbrauen', price: 200, pricePrefix: 'ab ', duration: '75 Min.', description: 'Farb- und Formauffrischung für bestehendes Microblading.', image: IMG.brows, featured: false },
+      { id: 'srv-32', name: 'Augenbrauenkorrekturen', category: 'Augenbrauen', price: 200, pricePrefix: 'ab ', duration: '90 Min.', description: 'Professionelle Korrektur und Neugestaltung Ihrer Augenbrauen.', image: IMG.brows, featured: false },
+
+      /* --- PERMANENT MAKE UP --- */
+      { id: 'srv-33', name: 'Augenbrauen zupfen', category: 'Permanent Make Up', price: 30, duration: '20 Min.', description: 'Präzises Formen und Zupfen passend zu Ihrer Gesichtsform.', image: IMG.brows, featured: false },
+      { id: 'srv-34', name: 'Augenbrauenfarbe', category: 'Permanent Make Up', price: 30, duration: '20 Min.', description: 'Typgerechtes Färben für vollere, harmonische Brauen.', image: IMG.brows, featured: false },
+      { id: 'srv-35', name: 'Wimpernlifting', category: 'Permanent Make Up', price: 50, duration: '45 Min.', description: 'Schwungvolles Lifting der eigenen Naturwimpern für mehrere Wochen.', image: IMG.lashes, featured: false }
     ],
     gallery: [
       { id: 'gal-1', title: 'Rosé Stiletto & 3D-Blüte', category: 'Nails & Design', caption: 'Zartes Make-Up-Rosé mit handmodellierter 3D-Blüte und Gold-Perlen.', image: IMG.nailsBlossom },

@@ -8,8 +8,8 @@
   const DB_NAME = 'TheBeautyNailsRapperswilDB';
   const DB_VERSION = 1;
   const STORE_NAME = 'app_state';
-  const STATE_KEY = 'tbn_data_de_v4';
-  const LS_BACKUP_KEY = 'tbn_backup_de_v4';
+  const STATE_KEY = 'tbn_data_de_v5';
+  const LS_BACKUP_KEY = 'tbn_backup_de_v5';
   const LS_SYNC_KEY = 'tbn_sync_ping_de';
   const AUTH_KEY = 'tbn_auth_de_v1';
 
@@ -113,7 +113,7 @@
 
   function notifySync() {
     const ts = String(Date.now());
-    try { localStorage.setItem(LS_SYNC_KEY, ts); } catch {}
+    try { localStorage.setItem(LS_SYNC_KEY, ts); } catch { }
     if (channel) channel.postMessage({ type: 'DATA_UPDATED', ts });
   }
 
@@ -124,7 +124,7 @@
       try {
         const fromLS = localStorage.getItem(LS_BACKUP_KEY);
         if (fromLS) return mergeDefaults(JSON.parse(fromLS));
-      } catch {}
+      } catch { }
       const def = clone(global.TBN_DEFAULTS);
       await this.save(def, false);
       return def;
@@ -138,7 +138,7 @@
         if (serialized.length < 3500000) {
           localStorage.setItem(LS_BACKUP_KEY, serialized);
         }
-      } catch {}
+      } catch { }
       if (broadcast) notifySync();
       return ok;
     },
